@@ -22,9 +22,8 @@ A comprehensive web-based task management system built with PHP and MySQL, desig
 
 ## Requirements
 
-- PHP 8.2 or higher
-- MySQL 10.4 or higher (MariaDB)
-- Web server (Apache/Nginx)
+- PHP 8.2 or higher with the `mysqli` extension
+- MariaDB 10.4 or higher and the `mariadb` command-line client
 - Modern web browser
 
 ## Installation
@@ -35,26 +34,28 @@ git clone https://github.com/b4d33r/Task_Management_System_2024.git
 cd Task_Management_System_2024
 ```
 
-2. Set up the database:
-   - Create a MySQL database
-   - Import the database schema from `website.sql`
-   - Update database credentials in `db.php`
+2. Import the schema from the repository root. The SQL file creates and selects the `website` database. Use a database account with permission to create the database and its tables.
 
-3. Configure your web server:
-   - Point your web server's document root to the project directory
-   - Ensure PHP has write permissions for uploads and temporary directories
+   ```bash
+   mariadb -u YOUR_DATABASE_USER -p < database/schema.sql
+   ```
 
-4. Access the application:
-   - Open your web browser
-   - Navigate to `http://localhost/Task_Management_System_2024`
-   - Register a new account to start using the system
+3. Update `db.php` with the database host, username, and password, and set `$dbname` to `website`. Keep your local credentials out of Git.
+
+4. Start the PHP development server from the repository root.
+
+   ```bash
+   php -S 127.0.0.1:8000
+   ```
+
+5. Open <http://127.0.0.1:8000/> and register a local account. The built-in PHP server is for local development.
 
 ## Directory Structure
 
 ```
 Task_Management_System_2024/
 ├── css/              # Stylesheet files
-├── database/         # Database schema files
+├── database/         # Contains schema.sql
 ├── images/          # Image assets
 ├── js/              # JavaScript files
 ├── .gitignore       # Git ignore rules
@@ -68,8 +69,7 @@ Task_Management_System_2024/
 ├── notif.php        # Notifications
 ├── premium.php      # Premium features
 ├── profil.php       # User profile
-├── register.php     # User registration
-└── website.sql      # Database dump
+└── register.php     # User registration
 ```
 
 ## Security Features
